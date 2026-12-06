@@ -44,8 +44,7 @@ void STdisplay(ST st) {
 }
 Item STsearch(ST st, Key k) {
   link x;
-  if (st == NULL) return ITEMsetvoid();
-  if (st->tab.head == NULL) return ITEMsetvoid();
+  if (st == NULL || st->tab.head == NULL) return ITEMsetvoid();
   for (x = st->tab.head; x != NULL; x = x->next)
     if (KEYcmp(KEYget(&x->val), k) == 0) return x->val;
   return ITEMsetvoid();

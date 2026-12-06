@@ -54,7 +54,10 @@ Item STselect(ST st, int r) { return st->a[r]; }
 
 
 //ricerca binaria
-Item STsearch(ST st, Key k) { return searchR(st, 0, st->size - 1, k); }
+Item STsearch(ST st, Key k) { 
+  return searchR(st, 0, st->size - 1, k); 
+}
+
 static Item searchR(ST st, int l, int r, Key k) {
   int m;
   m = (l + r) / 2;

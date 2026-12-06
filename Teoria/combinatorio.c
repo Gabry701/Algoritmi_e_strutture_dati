@@ -1,11 +1,14 @@
 #include <stdio.h>
 
+
+
 typedef struct {int *scelte; int n_scelte; } Livello;
 
 int disp(int pos, int *val, int *sol, int *mark, int n, int k, int cnt);
 int dispRip(int pos, int *val, int *sol, int n, int k, int cnt);
 int perm(int pos, int *val, int *sol, int *mark, int n, int cnt);
-int permRip(int pos, int *val, int *sol, int *mark, int n, int cnt);
+int permRip(int *val, int n);
+int permRip_impl(int pos, int *dist_val, int *sol,int *mark, int n, int n_dist, int cnt);
 int comb(int pos, int *val, int *sol, int n, int k, int start, int cnt);
 int combRip(int pos, int *val, int *sol, int n, int k, int start, int cnt);
 int powerset_r(int pos, int *val, int *sol, int k, int start, int cnt);
@@ -15,6 +18,7 @@ int powerset_impl(int *val, int k, int *sol, int j, int pos, int start);
 void SP_rec(int n,int m,int pos,int *sol,int *val);
 void SP_rec_all(int n, int k, int m, int pos, int *sol, int *val);
 int princ_molt(int pos, Livello *val, int *sol,int n, int cnt);
+void quickSort(int *val, int n);
 
 int main() {
     int val[4] = {4, 9, 1, 0};
@@ -92,18 +96,51 @@ int perm(int pos, int *val, int *sol, int *mark, int n, int cnt) {
 }
 
 //PERMUTAZIONI RIPETUTE
-int permRip(int pos, int *val, int *sol, int *mark, int n, int cnt) {
-    int i;
+int permRip(int *val, int n) {
+    int *sol, *dist_val, *mark_dist;
+    int n_dist = 0;
+    int pos = 0, cnt;
+    dist_val = malloc(n*sizeof(int));
+    sol = malloc(n*sizeof(int));
+    quickSort(val, n);
+
+    dist_val[n_dist++] = val[0];
+
+    for (int i = 1; i < n; i++) {
+        if (dist_val[n_dist-1] != val[i]) {
+            dist_val[n_dist++] = val[i];
+        }
+    }
+    mark_dist = calloc(n_dist, sizeof(int));
+
+    for (int i = 0; i < n; i++) {
+        if (val[i] != dist_val[pos])
+            pos++;
+        mark_dist[pos]++;
+    }
+    
+    cnt = permRip_impl(0, dist_val, sol, mark_dist, n, n_dist, 0);
+
+    free(sol);
+    free(dist_val);
+    free(mark_dist);
+
+    return cnt;
+}
+
+int permRip_impl(int pos, int *dist_val, int *sol,int *mark, int n, int n_dist, int cnt) {
+   int i;
     if (pos >= n) {
-        for (i = 0; i < n; i++) printf("%d ", sol[i]);
+        for (i=0; i<n; i++)
+            printf("%d ", sol[i]);
         printf("\n");
         return cnt+1;
     }
-    for (i = 0; i < n; i++) {
+    for (i=0; i<n_dist; i++) {
         if (mark[i] > 0) {
             mark[i]--;
-            sol[pos] = val[i];
-            cnt = permRip(pos+1, val, sol, mark, n, cnt);
+            sol[pos] = dist_val[i];
+            cnt = permRip_impl(pos+1, dist_val, sol, mark, n, n_dist, cnt);
             mark[i]++;
         }
     }
