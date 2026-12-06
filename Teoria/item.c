@@ -19,6 +19,20 @@ int KEYcompare(Key k1, Key k2) {
     return stcmp(k1, k2);
 }
 
+int KEYeq(Key k1, Key k2) {
+    return KEYcompare(k1, k2) == 0;
+}
+
+
+int KEYgt(Key k1, Key k2) {
+    return KEYcompare(k1, k2) > 0;
+}
+
+
+int KEYlt(Key k1, Key k2) {
+    return KEYcompare(k1, k2) < 0;
+}
+
 void ITEMshow(Item val) {
     printf("%s %d", val->name, val->num);
 }
@@ -31,7 +45,7 @@ int ITEMgreater(Item val1, Item val2) {
     return (strcmp(KEYget(val1),KEYget(val2))>0);
 }
 
-int ITEMgreater(Item val1, Item val2) {
+int ITEMeq(Item val1, Item val2) {
     return (strcmp(KEYget(val1),KEYget(val2))==0);
 }
 
