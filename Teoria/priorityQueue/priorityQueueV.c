@@ -9,8 +9,7 @@ struct PQnode {
 };
 struct pqueue {
   link head;
-};
-
+}; 
 
 link NEW(Item val, link next) {
   link x = malloc(sizeof *x);
